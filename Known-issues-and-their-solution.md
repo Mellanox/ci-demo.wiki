@@ -14,4 +14,11 @@ It's required to load the ci-demo as shared library. See comments in [this file]
 
 **Solution**
 
+**Alternative 1**
+
 Install GitHub Groovy Libraries plugin
+
+**Alternative 2**
+
+Define ci-demo as a pipeline library _Manage Jenkins/Configure System/Global Pipeline Libraries_ and change the [Jenkinsfile](https://github.com/Mellanox/ci-demo/blob/2e9684f01b600287e548b17ff33cec56aa283231/.ci/Jenkinsfile.shlib#L4) from `@Library('github.com/Mellanox/ci-demo@master')` to `@Library('ci-demo@master')`
+
