@@ -4,7 +4,7 @@ parameter that sets matrix file executed by CI-Demo. File location is relative t
 
 **default**: job_matrix.yaml
 
-## DEBUG
+### DEBUG
 
 Enable debug prints and traces, valid values are 0-9
 
