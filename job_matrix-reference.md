@@ -18,6 +18,8 @@ steps:
     run: echo 123
   # optional fields
     archiveArtifacts: 'cov.log'
+    shell: <shebang>|action
+    module: groovy
 ```
 ### name
 Name of the step
@@ -29,6 +31,32 @@ contains shell script for execution.<br>
 ### archiveArtifacts
 Saves listed file as a job artifact, can be a standard filesystem regex `var/*.log`<br>
 File location is relative to `$WORKSPACE`
+
+### shell
+Possible values:
+- \<shebang\> - any valid shell shebang. Whit or without preceding # <br>
+    example: `#/bin/bash` might be used on ubuntu containers to run step in `bash` instead of default `dash`
+- action - predefined value. Enables module usage. Requires [module](#module) parameter if used
+
+### module
+pre-defined action defined at <https://github.com/Mellanox/ci-demo/tree/master/vars>
+Possible values:
+- [dynamicAction](https://github.com/Mellanox/ci-demo/blob/master/vars/dynamicAction.groovy) - --TBD--
+- [groovy](https://github.com/Mellanox/ci-demo/blob/master/vars/groovy.groovy) - allows jenkins pipeline groovy script in run section instead of shell
+  <details>
+  <summary>Example</summary>
+
+  ```
+  - name: Trigger external job
+    containerSelector: "{name: 'blackduck'}"
+    shell: action
+    module: groovy
+    run: |
+      build job: 'cidemo-trigger-test', wait: true
+  ```
+  </details>
+- [ngci.groovy](https://github.com/Mellanox/ci-demo/blob/master/vars/ngci.groovy) - --TBD--
+
 
 # pipeline_start
 
