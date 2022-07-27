@@ -27,7 +27,7 @@ contains shell script for execution.<br>
 **Note**: multiple steps on same executor share same file system, but executed in different shells(i.e. no variables propagation nor inheritance)
 
 ### archiveArtifacts
-Saves listed file as a job artifact, can be a standard filesystem regex `var/*.log`.<br>
+Saves listed file as a job artifact, can be a standard filesystem regex `var/*.log`<br>
 File location is relative to `$WORKSPACE`
 
 # pipeline_start
