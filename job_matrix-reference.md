@@ -24,7 +24,7 @@ Name of the step
 
 ### run 
 contains shell script for execution.<br>
-**Note**: multiple steps on same executor share same file system, but executed in different shells(i.e. no variables propagation nor inheritance)
+**Note**: multiple steps on same executor share same file system, but executed in different shells (i.e. no variables propagation nor inheritance)
 
 ### archiveArtifacts
 Saves listed file as a job artifact, can be a standard filesystem regex `var/*.log`<br>
