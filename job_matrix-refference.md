@@ -15,7 +15,7 @@ contains shell script for execution
 ### image
 Docker image url/name to execute this step in. Will run in new container
 
-# pipeline_stop:
+# pipeline_stop
   
 Always runs at the end of the job after all other steps
 
