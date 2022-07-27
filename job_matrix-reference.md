@@ -70,12 +70,19 @@ pipeline_start
   run: echo Starting new job
   # optional fields
   image: ubuntu:20.04
+  containerSelector: "{name: 'scheduler'}"
 ```
 ### run
 contains shell script for execution
 
 ### image
 Docker image url/name to execute this step in. Will run in new container
+
+### containerSelector
+Filter that will use container defined in [runs_on_dockers](#runs_on_dockers)<br>
+Overrides (image)[#image] parameter<br>
+Will run in new container sourced from the same image
+
 
 # pipeline_stop
   
