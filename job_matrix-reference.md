@@ -1,3 +1,35 @@
+# steps
+
+list of steps to be executed 
+
+Steps can contain any number of name/run sections and all will be executed<br>
+every matrix dimension will run in parallel with all other dimensions<br>
+steps itself has sequential execution<br>
+NOTE:<br>
+shell environment variable representing dimension values will be inserted automatically and can be used run section<br>
+`$name` represents current value for docker name<br>
+Also `$driver` `$cuda`,`$arch` env vars are available and can be used from shell<br> 
+`$variant` represents current axis serial number (relative to docker loop)<br>
+
+```
+steps:
+  # required fields
+  - name: step 1 
+    run: echo 123
+  # optional fields
+    archiveArtifacts: 'cov.log'
+```
+### name
+Name of the step
+
+### run 
+contains shell script for execution.<br>
+**Note**: multiple steps on same executor share same file system, but executed in different shells(i.e. no variables propagation nor inheritance)
+
+### archiveArtifacts
+Saves listed file as a job artifact, can be a standard filesystem regex `var/*.log`.<br>
+File location is relative to `$WORKSPACE`
+
 # pipeline_start
 
 Always runs at the beginning of the job before all other steps
