@@ -39,7 +39,9 @@ Possible values:
 - action - predefined value. Enables module usage. Requires [module](#module) parameter if used
 
 ### module
-pre-defined action defined at <https://github.com/Mellanox/ci-demo/tree/master/vars>
+pre-defined action defined at <https://github.com/Mellanox/ci-demo/tree/master/vars><br>
+Requires [shell](#shell) parameter to be set as `action`
+
 Possible values:
 - [dynamicAction](https://github.com/Mellanox/ci-demo/blob/master/vars/dynamicAction.groovy) - --TBD--
 - [groovy](https://github.com/Mellanox/ci-demo/blob/master/vars/groovy.groovy) - allows jenkins pipeline groovy script in run section instead of shell
